@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#f5f6f2" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="کلاسور؛ آرشیو ویدیو کلاس‌های آنلاین دانشگاه آزاد اسلامی همراه با تاریخ و ساعت برگزاری، متن کامل ویدیو، نکات استاد، تمرین‌ها و جزوهٔ هر جلسه."
+    />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <title>کلاسور | ویدیو کلاس‌های آنلاین دانشگاه آزاد اسلامی</title>
+    <script>
+      try {
+        if (localStorage.getItem('classor_theme_v1') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="کاور درس آشنایی با صنعت کامپیوتر (کاربینی)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b1107"/>
+      <stop offset=".55" stop-color="#632c12"/>
+      <stop offset="1" stop-color="#a34e22"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".82" cy=".1" r=".72">
+      <stop offset="0" stop-color="#ffcf9c" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffcf9c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx=".08" cy=".9" r=".62">
+      <stop offset="0" stop-color="#ff9b6b" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#ff9b6b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="case" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe1c4"/>
+      <stop offset="1" stop-color="#f29a61"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b0b05" stop-opacity=".97"/>
+      <stop offset="1" stop-color="#2a1108" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffb26b"/>
+      <stop offset="1" stop-color="#ffe0b8"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#ffffff" fill-opacity=".09"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <rect width="800" height="500" fill="url(#glow)"/>
+  <rect width="800" height="500" fill="url(#glow2)"/>
+
+  <circle cx="656" cy="106" r="120" fill="#ffb878" opacity=".12" filter="url(#soft)"/>
+
+  <g transform="translate(52 48)">
+    <rect width="208" height="36" rx="18" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".2"/>
+    <circle cx="22" cy="18" r="5" fill="#ffcf9c"/>
+    <text x="38" y="22" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1" fill="#fff0e4">INTERN · 131900</text>
+  </g>
+
+  <g transform="translate(88 116)">
+    <rect x="10" y="14" width="450" height="286" rx="28" fill="#160803" opacity=".55" filter="url(#soft)"/>
+    <rect width="450" height="286" rx="26" fill="url(#screen)" stroke="#ffffff" stroke-opacity=".16" stroke-width="1.5"/>
+    <path d="M0 46h450" stroke="#ffffff" stroke-opacity=".08"/>
+    <circle cx="28" cy="23" r="5" fill="#ff8f7a"/>
+    <circle cx="48" cy="23" r="5" fill="#f4c95d"/>
+    <circle cx="68" cy="23" r="5" fill="#8fe3c8"/>
+    <rect x="104" y="12" width="112" height="22" rx="11" fill="#ffffff" fill-opacity=".07"/>
+    <text x="160" y="27" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="11" fill="#f3d7c1">dashboard</text>
+
+    <g transform="translate(28 70)">
+      <text x="0" y="0" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="12" fill="#ffffff" fill-opacity=".48">INDUSTRY OVERVIEW</text>
+      <text x="0" y="34" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="24" font-weight="700" fill="#fff0e4">+24%</text>
+      <text x="106" y="34" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="11" fill="#ffcf9c" fill-opacity=".7">growth</text>
+    </g>
+
+    <g transform="translate(36 214)">
+      <rect x="0" y="-70" width="34" height="70" rx="9" fill="url(#bar)" fill-opacity=".55"/>
+      <rect x="54" y="-104" width="34" height="104" rx="9" fill="url(#bar)" fill-opacity=".7"/>
+      <rect x="108" y="-84" width="34" height="84" rx="9" fill="url(#bar)" fill-opacity=".6"/>
+      <rect x="162" y="-128" width="34" height="128" rx="9" fill="url(#bar)" fill-opacity=".88"/>
+      <rect x="216" y="-150" width="34" height="150" rx="9" fill="url(#bar)"/>
+    </g>
+
+    <g transform="translate(300 112)">
+      <rect width="126" height="96" rx="18" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".12"/>
+      <circle cx="34" cy="34" r="14" fill="none" stroke="#ffcf9c" stroke-opacity=".5" stroke-width="1.5"/>
+      <path d="M34 22v12l9 6" fill="none" stroke="#ffcf9c" stroke-width="2" stroke-linecap="round"/>
+      <text x="60" y="38" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="12" fill="#fff0e4">24/7</text>
+      <rect x="18" y="66" width="90" height="9" rx="4.5" fill="#ffffff" fill-opacity=".18"/>
+    </g>
+  </g>
+
+  <g transform="translate(532 206) rotate(6)">
+    <rect x="16" y="10" width="190" height="176" rx="28" fill="#2a1108" opacity=".45"/>
+    <rect x="0" y="20" width="214" height="176" rx="30" fill="url(#case)"/>
+    <path d="M68 24V-2c0-16 12-28 28-28h30c16 0 28 12 28 28v26" fill="none" stroke="#ffe9d8" stroke-width="12" stroke-linecap="round"/>
+    <path d="M0 104h214" stroke="#5b2a12" stroke-opacity=".24" stroke-width="3"/>
+    <rect x="82" y="94" width="50" height="22" rx="8" fill="#5b2a12" fill-opacity=".34"/>
+    <g fill="#4a210e" fill-opacity=".32">
+      <rect x="24" y="132" width="64" height="13" rx="6.5"/>
+      <rect x="126" y="132" width="64" height="13" rx="6.5"/>
+    </g>
+    <circle cx="182" cy="44" r="10" fill="#fff3e4" fill-opacity=".5"/>
+  </g>
+
+  <g stroke="#ffcf9c" stroke-opacity=".36" stroke-width="1.5" fill="none">
+    <path d="M552 448c34-28 66-36 100-18s62 4 96-24"/>
+  </g>
+  <g fill="#ffcf9c">
+    <circle cx="552" cy="448" r="5"/>
+    <circle cx="652" cy="430" r="5" fill-opacity=".7"/>
+    <circle cx="748" cy="406" r="5" fill-opacity=".5"/>
+  </g>
+
+  <g transform="translate(52 448)">
+    <rect width="64" height="6" rx="3" fill="#ffcf9c"/>
+    <text x="80" y="8" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="13" fill="#ffffff" fill-opacity=".55">CAREER · INDUSTRY · EXPERIENCE</text>
+  </g>
+</svg>

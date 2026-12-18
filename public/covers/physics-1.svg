@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="کاور کلاس فیزیک ۱">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#051827"/>
+      <stop offset=".55" stop-color="#0b3550"/>
+      <stop offset="1" stop-color="#146184"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx=".82" cy=".16" r=".7">
+      <stop offset="0" stop-color="#9fe3ff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#9fe3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx=".08" cy=".92" r=".62">
+      <stop offset="0" stop-color="#d7f58f" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#d7f58f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9fe3ff"/>
+      <stop offset="1" stop-color="#d7f58f"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".04"/>
+    </linearGradient>
+    <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity=".1"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <rect width="800" height="500" fill="url(#glowA)"/>
+  <rect width="800" height="500" fill="url(#glowB)"/>
+
+  <g transform="translate(52 48)">
+    <rect width="142" height="36" rx="18" fill="url(#panel)" stroke="#ffffff" stroke-opacity=".2"/>
+    <circle cx="22" cy="18" r="5" fill="#9fe3ff"/>
+    <text x="38" y="22" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1" fill="#eaf8ff">PHYS · 01</text>
+  </g>
+
+  <g transform="translate(622 70)" font-family="ui-monospace, Consolas, 'Courier New', monospace" text-anchor="end" fill="#ffffff">
+    <text x="0" y="0" font-size="72" font-weight="700" fill-opacity=".1">01</text>
+  </g>
+
+  <circle cx="536" cy="278" r="170" fill="#7fd6f5" opacity=".12" filter="url(#soft)"/>
+
+  <g transform="translate(546 274)">
+    <circle r="190" fill="none" stroke="#ffffff" stroke-opacity=".1" stroke-width="1.5"/>
+    <circle r="150" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.5" stroke-dasharray="3 10"/>
+    <ellipse rx="188" ry="70" fill="none" stroke="#9fe3ff" stroke-opacity=".45" stroke-width="1.5" transform="rotate(-24)"/>
+    <ellipse rx="188" ry="70" fill="none" stroke="#9fe3ff" stroke-opacity=".32" stroke-width="1.5" transform="rotate(38)"/>
+    <ellipse rx="188" ry="70" fill="none" stroke="#d7f58f" stroke-opacity=".24" stroke-width="1.5" transform="rotate(92)"/>
+    <circle r="64" fill="#ffffff" fill-opacity=".05" stroke="#9fe3ff" stroke-opacity=".32" stroke-width="1.5"/>
+    <circle r="22" fill="#9fe3ff" fill-opacity=".2" stroke="#9fe3ff" stroke-opacity=".6" stroke-width="1.5"/>
+    <circle r="8" fill="#eaf8ff"/>
+
+    <circle cx="172" cy="-70" r="13" fill="#d7f58f"/>
+    <circle cx="172" cy="-70" r="23" fill="none" stroke="#d7f58f" stroke-opacity=".3"/>
+    <circle cx="-120" cy="96" r="10" fill="#9fe3ff"/>
+    <circle cx="-120" cy="96" r="18" fill="none" stroke="#9fe3ff" stroke-opacity=".3"/>
+    <circle cx="32" cy="150" r="7" fill="#ff9f9f"/>
+  </g>
+
+  <g transform="translate(66 122)">
+    <rect width="238" height="152" rx="24" fill="url(#panel)" stroke="#ffffff" stroke-opacity=".16" stroke-width="1.5"/>
+    <text x="24" y="36" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#9fe3ff">MECHANICS</text>
+    <g font-family="ui-monospace, Consolas, 'Courier New', monospace" fill="#eaf8ff">
+      <text x="24" y="72" font-size="22" font-weight="600">F = m·a</text>
+      <text x="24" y="102" font-size="15" fill-opacity=".62">v = v₀ + a·t</text>
+      <text x="24" y="128" font-size="15" fill-opacity=".4">x = ½ a·t²</text>
+    </g>
+    <path d="M204 38c10 18 10 38 0 56" fill="none" stroke="#d7f58f" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(58 356)">
+    <path d="M0 34c26-74 52-74 78 0s52 74 78 0 52-74 78 0 52 74 78 0 52-74 78 0 52 74 78 0 52-74 78 0" fill="none" stroke="url(#wave)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0 74h560" stroke="#ffffff" stroke-opacity=".16"/>
+    <g stroke="#ffffff" stroke-opacity=".28" stroke-width="1.5">
+      <path d="M8 68v12M88 70v8M168 68v12M248 70v8M328 68v12M408 70v8M488 68v12M548 70v8"/>
+    </g>
+  </g>
+
+  <g transform="translate(64 460)">
+    <rect width="58" height="6" rx="3" fill="#9fe3ff"/>
+    <text x="72" y="8" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="13" fill="#ffffff" fill-opacity=".55">MOTION · FORCE · ENERGY</text>
+  </g>
+</svg>

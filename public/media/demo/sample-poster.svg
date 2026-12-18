@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="پوستر ویدیوی نمونه">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0c1512" />
+      <stop offset="1" stop-color="#12231d" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="78%" cy="8%" r="52%">
+      <stop stop-color="#7bd7bd" stop-opacity="0.32" />
+      <stop offset="1" stop-color="#7bd7bd" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="10%" cy="100%" r="48%">
+      <stop stop-color="#d7f58f" stop-opacity="0.18" />
+      <stop offset="1" stop-color="#d7f58f" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#base)" />
+  <rect width="1280" height="720" fill="url(#grid)" />
+  <rect width="1280" height="720" fill="url(#glow1)" />
+  <rect width="1280" height="720" fill="url(#glow2)" />
+  <circle cx="640" cy="330" r="82" fill="#d7f58f" />
+  <path d="M618 288v84l70-42-70-42Z" fill="#1b2b11" />
+  <text x="640" y="500" text-anchor="middle" fill="#f1f7f3" font-family="Vazirmatn, Tahoma, sans-serif" font-size="44" font-weight="800">مبانی کامپیوتر — جلسهٔ ۱</text>
+  <text x="640" y="556" text-anchor="middle" fill="rgba(241,247,243,0.55)" font-family="Vazirmatn, Tahoma, sans-serif" font-size="24">ویدیوی نمونه</text>
+</svg>
