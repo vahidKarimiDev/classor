@@ -1,6 +1,7 @@
 export const THEME_KEY = 'classor_theme_v1';
 export const PROGRESS_KEY = 'classor_progress_v1';
 export const WATCH_KEY = 'classor_watch_v1';
+export const TASKS_KEY = 'classor_tasks_v1';
 
 export interface LastVisited {
   classId: string;
@@ -119,4 +120,28 @@ export function clearWatchPosition(key: string): void {
   if (!(key in positions)) return;
   delete positions[key];
   writeWatchPositions(positions);
+}
+
+export function taskKey(classId: string, sessionId: string, index: number): string {
+  return `${classId}/${sessionId}/${index}`;
+}
+
+export function readTaskDone(): string[] {
+  try {
+    const raw = localStorage.getItem(TASKS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item): item is string => typeof item === 'string');
+  } catch {
+    return [];
+  }
+}
+
+export function writeTaskDone(keys: string[]): void {
+  try {
+    localStorage.setItem(TASKS_KEY, JSON.stringify(keys));
+  } catch {
+    // ignore storage failures
+  }
 }

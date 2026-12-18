@@ -7,6 +7,7 @@ import type {
   KeyPoint,
   ListBlock,
   ParagraphBlock,
+  PreparationItem,
   QuoteBlock,
   Resource,
   Session,
@@ -70,6 +71,11 @@ export function task(
   return { title, kind, description, due };
 }
 
+/** Something the teacher asked students to prepare for the next session. */
+export function prep(text: string, detail?: string): PreparationItem {
+  return { text, detail };
+}
+
 export function resource(
   label: string,
   href: string,
@@ -105,6 +111,7 @@ interface SessionInput {
   transcript: Array<Omit<TranscriptCue, 'id'>>;
   instructorNotes: KeyPoint[];
   tasks: SessionTask[];
+  preparation?: PreparationItem[];
   handout: ContentBlock[];
   resources?: Resource[];
 }
@@ -113,6 +120,7 @@ export function makeSession(input: SessionInput): Session {
   return {
     durationSeconds: 7200,
     ...input,
+    preparation: input.preparation ?? [],
     transcript: input.transcript.map((cue, index) => ({
       ...cue,
       id: `${input.id}-cue-${index + 1}`,

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
+  ClipboardList,
   FileText,
   ListTodo,
   NotebookPen,
@@ -21,6 +22,7 @@ const resultIcons: Record<SearchKind, typeof BookOpen> = {
   transcript: FileText,
   notes: NotebookPen,
   task: ListTodo,
+  prep: ClipboardList,
   handout: NotebookText,
 };
 
@@ -80,7 +82,7 @@ export function SearchDialog({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             className="h-14 min-w-0 flex-1 border-0 bg-transparent text-[14.5px] text-[var(--ink)] outline-none placeholder:text-[var(--faint)]"
-            placeholder="جستجو در کلاس‌ها، متن ویدیو، نکات و تمرین‌ها..."
+            placeholder="جستجو در کلاس‌ها، متن ویدیو، نکات، تمرین‌ها و آماده‌سازی..."
             aria-label="عبارت جستجو"
           />
           {query ? (

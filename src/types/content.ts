@@ -8,7 +8,7 @@ export type ClassIcon =
   | 'sigma'
   | 'languages';
 
-export type SessionTab = 'transcript' | 'notes' | 'tasks' | 'handout';
+export type SessionTab = 'transcript' | 'notes' | 'tasks' | 'prep' | 'handout';
 
 export type CalloutVariant = 'tip' | 'warning' | 'info' | 'note';
 
@@ -42,6 +42,8 @@ export interface TranscriptCue {
   id: string;
   start: number;
   end?: number;
+  /** Optional title used to group consecutive cues into a transcript section. */
+  section?: string;
   text: string;
   note?: string;
 }
@@ -128,6 +130,12 @@ export interface Resource {
   note?: string;
 }
 
+/** Something the teacher asked students to summarize or prepare for next session. */
+export interface PreparationItem {
+  text: string;
+  detail?: string;
+}
+
 export interface Session {
   id: string;
   number: number;
@@ -144,6 +152,7 @@ export interface Session {
   transcript: TranscriptCue[];
   instructorNotes: KeyPoint[];
   tasks: SessionTask[];
+  preparation: PreparationItem[];
   handout: ContentBlock[];
   resources?: Resource[];
 }

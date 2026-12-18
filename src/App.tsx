@@ -6,9 +6,12 @@ import type { Route } from './types/navigation';
 import type { ProgressState } from './utils/storage';
 import {
   readProgress,
+  readTaskDone,
   readTheme,
   sessionKey,
+  taskKey,
   writeProgress,
+  writeTaskDone,
   writeTheme,
 } from './utils/storage';
 import type { SearchEntry } from './utils/search';
@@ -23,7 +26,13 @@ import { SearchDialog } from './components/SearchDialog';
 import { SessionPage } from './components/SessionPage';
 
 function parseTab(value: string | null): SessionTab | undefined {
-  if (value === 'transcript' || value === 'notes' || value === 'tasks' || value === 'handout')
+  if (
+    value === 'transcript' ||
+    value === 'notes' ||
+    value === 'tasks' ||
+    value === 'prep' ||
+    value === 'handout'
+  )
     return value;
   return undefined;
 }
@@ -64,8 +73,11 @@ function routeUrl(route: Route): string {
       return `${base}?view=classes`;
     case 'about':
       return `${base}?view=about`;
-    case 'class':
-      return `${base}?class=${encodeURIComponent(route.classId)}`;
+    case 'class': {
+      const params = new URLSearchParams();
+      params.set('class', route.classId);
+      return `${base}?${params.toString()}`;
+    }
     case 'session': {
       const params = new URLSearchParams();
       params.set('class', route.classId);
@@ -85,7 +97,9 @@ function titleForRoute(route: Route): string {
   if (route.view === 'about') return `درباره و تماس | ${site.name}`;
   const classItem = getClassById(route.classId);
   if (!classItem) return site.name;
-  if (route.view === 'class') return `${classItem.title} | ${site.name}`;
+  if (route.view === 'class') {
+    return `${classItem.title} | ${site.name}`;
+  }
   const session = getSession(classItem, route.sessionId);
   return session ? `${session.title} | ${classItem.title} | ${site.name}` : classItem.title;
 }
@@ -94,6 +108,7 @@ export default function App() {
   const [route, setRoute] = useState<Route>(() => parseRoute(window.location.search));
   const [darkMode, setDarkMode] = useState(() => readTheme() === 'dark');
   const [progress, setProgress] = useState<ProgressState>(() => readProgress());
+  const [taskDone, setTaskDone] = useState<string[]>(() => readTaskDone());
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -116,6 +131,10 @@ export default function App() {
   }, [progress]);
 
   useEffect(() => {
+    writeTaskDone(taskDone);
+  }, [taskDone]);
+
+  useEffect(() => {
     if (route.view !== 'session') return;
     setProgress((previous) =>
       previous.last?.classId === route.classId && previous.last.sessionId === route.sessionId
@@ -123,6 +142,28 @@ export default function App() {
         : { ...previous, last: { classId: route.classId, sessionId: route.sessionId } }
     );
   }, [route]);
+
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>('.app-header');
+    if (!header) return;
+    const update = () => {
+      const height = Math.round(header.getBoundingClientRect().height);
+      if (height > 0) {
+        document.documentElement.style.setProperty('--header-h', `${height}px`);
+      }
+    };
+    update();
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(update);
+      observer.observe(header);
+    }
+    window.addEventListener('resize', update);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', update);
+    };
+  }, []);
 
   useEffect(() => {
     const onPopState = () => setRoute(parseRoute(window.location.search));
@@ -194,9 +235,14 @@ export default function App() {
     setMobileOpen(false);
     navigate({ view: 'class', classId });
   };
-  const openSession = (classId: string, sessionId: string) => {
+  const openSession = (classId: string, sessionId: string, time?: number) => {
     setMobileOpen(false);
-    navigate({ view: 'session', classId, sessionId });
+    navigate({
+      view: 'session',
+      classId,
+      sessionId,
+      ...(time !== undefined ? { time } : {}),
+    });
   };
 
   const startLearning = () => {
@@ -246,6 +292,15 @@ export default function App() {
       }
       return previous;
     });
+  };
+
+  const toggleTask = (classId: string, sessionId: string, index: number) => {
+    const key = taskKey(classId, sessionId, index);
+    setTaskDone((previous) =>
+      previous.includes(key)
+        ? previous.filter((item) => item !== key)
+        : [...previous, key]
+    );
   };
 
   return (
@@ -302,21 +357,12 @@ export default function App() {
           progress={progress}
           initialTab={route.tab}
           initialTime={route.time}
+          taskDone={taskDone}
           onOpenSession={openSession}
           onGoClass={() => openClass(activeClass.id)}
           onGoClasses={goClasses}
           onSetWatched={(sessionId, watched) => setWatched(activeClass.id, sessionId, watched)}
-          onTabChange={(tab) =>
-            navigate(
-              {
-                view: 'session',
-                classId: activeClass.id,
-                sessionId: activeSession.id,
-                tab,
-              },
-              true
-            )
-          }
+          onToggleTask={(index) => toggleTask(activeClass.id, activeSession.id, index)}
         />
       ) : null}
 

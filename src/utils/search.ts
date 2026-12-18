@@ -2,7 +2,14 @@ import type { ClassItem, ContentBlock, SessionTab } from '../types/content';
 import { CLASSES } from '../data/classes';
 import { normalizeText } from './format';
 
-export type SearchKind = 'class' | 'session' | 'transcript' | 'notes' | 'task' | 'handout';
+export type SearchKind =
+  | 'class'
+  | 'session'
+  | 'transcript'
+  | 'notes'
+  | 'task'
+  | 'prep'
+  | 'handout';
 
 export interface SearchEntry {
   id: string;
@@ -22,6 +29,7 @@ const kindLabels: Record<SearchKind, string> = {
   transcript: 'متن ویدیو',
   notes: 'نکات استاد',
   task: 'تمرین',
+  prep: 'آماده‌سازی جلسهٔ بعد',
   handout: 'جزوه',
 };
 
@@ -138,6 +146,25 @@ function buildEntries(): SearchEntry[] {
           sessionId: session.id,
           tab: 'tasks',
           haystack: normalizeText(`${item.title} ${item.description ?? ''} ${item.kind} ${session.title}`),
+        });
+      }
+
+      for (const [index, item] of session.preparation.entries()) {
+        entries.push({
+          id: `prep-${session.id}-${index}`,
+          kind: 'prep',
+          title: session.title,
+          context: makeContext(
+            `${classItem.title} · ${session.title} — ${item.text}${
+              item.detail ? ` · ${item.detail}` : ''
+            }`
+          ),
+          classId: classItem.id,
+          sessionId: session.id,
+          tab: 'prep',
+          haystack: normalizeText(
+            `${item.text} ${item.detail ?? ''} ${session.title} آماده‌سازی جلسه بعد`
+          ),
         });
       }
 
